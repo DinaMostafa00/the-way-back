@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Way Back — storyboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,200..500&family=VT323&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #040907;
+    --teal: #0C2B27;
+    --glass: #2E6E68;
+    --mint: #A9D8B8;
+    --phosphor: #7CFF9B;
+    --paper: #E2F1E5;
+    --amber: #FFB547;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--paper);
+    font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .intro {
+    max-width: 92rem; margin: 0 auto; padding: 5rem 3rem 4rem;
+    display: grid; grid-template-columns: 1fr 25rem; align-items: end; gap: 3rem;
+  }
+  .intro h1 {
+    font-family: "Anybody", sans-serif; font-weight: 300; text-transform: uppercase;
+    font-size: clamp(3.5rem, 9vw, 8.5rem); line-height: .86; margin: 0; color: var(--paper);
+  }
+  .intro p { font-size: .95rem; line-height: 1.5; color: #8FB3A0; margin: 0 0 .7rem; }
+  .intro .sys { font-family: "VT323", monospace; font-size: 1.25rem; color: var(--phosphor); line-height: 1.15; }
+
+  .reel { max-width: 92rem; margin: 0 auto; padding: 0 3rem 8rem; }
+  .shot { margin-bottom: 6.5rem; }
+
+  .screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; container-type: inline-size; }
+  .screen canvas, .screen img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .screen .t { position: absolute; color: var(--paper); }
+
+  /* your voice */
+  .big {
+    font-family: "Anybody", sans-serif; font-weight: 300; text-transform: uppercase;
+    font-variation-settings: "wdth" var(--w, 100);
+    line-height: .86; white-space: nowrap;
+    text-shadow: 0 0 2.4cqw rgba(124,255,155,.25);
+  }
+  .cap { font-size: 1.15cqw; line-height: 1.35; max-width: 24cqw; text-shadow: 0 0 1cqw rgba(0,0,0,.8); }
+  /* the machine's voice */
+  .sys { font-family: "VT323", monospace; font-size: 1.6cqw; line-height: 1.05; color: var(--phosphor); text-shadow: 0 0 .8cqw rgba(124,255,155,.55); white-space: nowrap; }
+  .sys.amber { color: var(--amber); text-shadow: 0 0 .8cqw rgba(255,181,71,.55); }
+  .sys span { display: block; }
+  .smear { text-shadow: 1.6cqw 0 .8cqw rgba(226,241,229,.35), 3.4cqw 0 1.6cqw rgba(124,255,155,.2), -1.2cqw 0 .8cqw rgba(255,181,71,.25); filter: blur(.12cqw); }
+  .gone { filter: blur(.4cqw); }
+  .cursor::after { content: "▌"; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor::after { animation: none; } }
+
+  .notes {
+    display: grid; grid-template-columns: 14rem repeat(3, 1fr); gap: 2rem;
+    padding-top: 1.4rem; font-size: .9rem; line-height: 1.45; color: #8FB3A0;
+  }
+  .notes h2 {
+    font-family: "Anybody", sans-serif; font-weight: 400; text-transform: uppercase;
+    font-variation-settings: "wdth" 100; font-size: 1.7rem; line-height: .9; color: var(--paper); margin: 0 0 .35rem;
+  }
+  .notes .when { margin: 0; font-family: "VT323", monospace; font-size: 1.15rem; color: var(--phosphor); }
+  .notes h3 { font-size: .9rem; font-weight: 500; color: var(--paper); margin: 0 0 .3rem; }
+  .notes p { margin: 0; }
+
+  .leg { font-family: "Anybody", sans-serif; font-weight: 300; text-transform: uppercase; line-height: .9; margin: 0 0 2.2rem; }
+  .leg.new { color: var(--phosphor); font-variation-settings: "wdth" 150; font-size: clamp(1.8rem, 3.4vw, 3rem); }
+  .leg.cached { color: var(--amber); font-variation-settings: "wdth" 50; font-size: clamp(3.2rem, 6.5vw, 6rem); }
+
+  @media (max-width: 56rem) {
+    .intro { grid-template-columns: 1fr; padding: 3rem 1.25rem; }
+    .reel { padding: 0 1.25rem 5rem; }
+    .notes { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<section class="intro">
+  <h1><span style="font-variation-settings:'wdth' 150">The way</span><br><span style="font-variation-settings:'wdth' 50; font-size:2.3em; line-height:.8">back</span></h1>
+  <div>
+    <p class="sys">&gt; storyboard, fifth pass<br>&gt; world_02: a simulation</p>
+    <p>You are inside a simulation that renders the world as you move through it. On the way there, nothing exists yet. Every shape is built from scratch while you wait.</p>
+    <p>On the way back, it’s all in memory. The simulation plays it from cache, skipping frames. Same distance, same minutes. It just feels like nothing.</p>
+  </div>
+</section>
+
+<main class="reel" id="reel"></main>
+
+<script>
+const W = 1600, H = 900;
+
+/* ================= painting toolkit ================= */
+let seed = 11;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+function off(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d', { willReadFrequently: true })]; }
+
+function lut(stops) {
+  const t = new Uint8ClampedArray(768);
+  for (let i = 0; i < 256; i++) {
+    const v = i / 255; let k = 0; while (k < stops.length - 2 && v > stops[k + 1][0]) k++;
+    const [a, ar, ag, ab] = stops[k], [b, br, bg, bb] = stops[k + 1], f = Math.min(1, Math.max(0, (v - a) / (b - a)));
+    t[i * 3] = ar + (br - ar) * f; t[i * 3 + 1] = ag + (bg - ag) * f; t[i * 3 + 2] = ab + (bb - ab) * f;
+  }
+  return t;
+}
+const DUO = {
+  phosphor: lut([[0, 3, 10, 8], [.35, 14, 60, 48], [.7, 110, 200, 150], [1, 226, 250, 230]]),
+  mint: lut([[0, 6, 20, 18], [.4, 40, 100, 90], [.75, 160, 214, 184], [1, 236, 248, 238]]),
+  amber: lut([[0, 10, 6, 2], [.4, 90, 50, 10], [.75, 255, 181, 71], [1, 255, 240, 210]]),
+  invert: lut([[0, 226, 241, 229], [.5, 120, 180, 150], [1, 6, 22, 18]])
+};
+function duotone(ctx, w, h, L, grainAmt = 20) {
+  const img = ctx.getImageData(0, 0, w, h), d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const l = Math.min(255, Math.max(0, (d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11) + (Math.random() - .5) * grainAmt)) | 0;
+    d[i] = L[l * 3]; d[i + 1] = L[l * 3 + 1]; d[i + 2] = L[l * 3 + 2];
+  }
+  ctx.putImageData(img, 0, 0);
+}
+/* turn a painting into printed halftone dots */
+function halftone(src, w, h, cell, L) {
+  const s = src.getImageData(0, 0, w, h).data, [c, o] = off(w, h);
+  o.fillStyle = `rgb(${L[0]},${L[1]},${L[2]})`; o.fillRect(0, 0, w, h);
+  o.fillStyle = `rgb(${L[765]},${L[766]},${L[767]})`;
+  for (let y = 0; y < h; y += cell) for (let x = (y / cell) % 2 ? cell / 2 : 0; x < w; x += cell) {
+    const i = ((Math.min(h - 1, y | 0)) * w + Math.min(w - 1, x | 0)) * 4;
+    const l = (s[i] * .3 + s[i + 1] * .59 + s[i + 2] * .11) / 255;
+    o.beginPath(); o.arc(x, y, cell * .62 * Math.sqrt(l), 0, Math.PI * 2); o.fill();
+  }
+  return c;
+}
+function scanlines(ctx, w, h, a = .18, gap = 3) { ctx.save(); ctx.fillStyle = `rgba(0,0,0,${a})`; for (let y = 0; y < h; y += gap) ctx.fillRect(0, y, w, 1); ctx.restore(); }
+function grain(ctx, amt = 20) {
+  const img = ctx.getImageData(0, 0, W, H), d = img.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  ctx.putImageData(img, 0, 0);
+}
+function vignette(ctx, s = .7) {
+  const g = ctx.createRadialGradient(W / 2, H / 2, H * .3, W / 2, H / 2, W * .75);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${s})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+}
+
+/* dotted contour lines, like a fingerprint or a terrain map */
+function topo(ctx, col, a = .55, spacing = 22, amp = 1) {
+  ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = a; ctx.lineWidth = 2; ctx.setLineDash([3, 4]);
+  const p1 = rnd() * 9, p2 = rnd() * 9;
+  for (let i = -6; i < H / spacing + 6; i++) {
+    ctx.beginPath();
+    for (let x = -20; x <= W + 20; x += 10) {
+      const y0 = i * spacing;
+      const y = y0 + amp * (46 * Math.sin(x * .0042 + i * .32 + p1) + 28 * Math.sin(x * .011 - i * .19 + p2) + 22 * Math.sin((x * .006 + y0 * .012) * 2.1));
+      x < -10 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+/* teal glass blocks, the cold architecture of the place */
+function glass(ctx, x0, y0, w, h, s = 96) {
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, y0, w, h); ctx.clip();
+  for (let y = y0; y < y0 + h; y += s) for (let x = x0; x < x0 + w; x += s) {
+    const g = ctx.createLinearGradient(x, y, x + s, y + s);
+    g.addColorStop(0, '#5FA79F'); g.addColorStop(.5, '#2B625C'); g.addColorStop(1, '#173F3A');
+    ctx.fillStyle = g; ctx.fillRect(x + 2, y + 2, s - 4, s - 4);
+    ctx.strokeStyle = 'rgba(200,240,230,.35)'; ctx.lineWidth = 1.5;
+    for (let k = 1; k < 5; k++) { ctx.beginPath(); ctx.moveTo(x + k * s / 5, y + 4); ctx.lineTo(x + k * s / 5 - 10, y + s - 4); ctx.stroke(); }
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.08)';
+  ctx.beginPath(); ctx.moveTo(x0 + w * .2, y0); ctx.lineTo(x0 + w * .45, y0); ctx.lineTo(x0 + w * .1, y0 + h); ctx.lineTo(x0 - w * .15, y0 + h); ctx.fill();
+  ctx.restore();
+}
+
+/* ---- the contents of the "photographs" (painted in grey, toned later) ---- */
+function eye(o, w, h, open = 1, reflect = false) {
+  const g = o.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#6a6a6a'); g.addColorStop(1, '#4a4a4a');
+  o.fillStyle = g; o.fillRect(0, 0, w, h);
+  o.save(); o.filter = 'blur(18px)'; o.fillStyle = '#2a2a2a'; o.fillRect(w * .1, h * .02, w * .8, h * .18); o.restore();
+  const cx = w / 2, cy = h * .56, ew = w * .36, eh = h * .26 * open;
+  o.save(); o.filter = 'blur(6px)'; o.fillStyle = '#3a3a3a';
+  o.beginPath(); o.ellipse(cx, cy - eh * .35, ew * 1.12, Math.max(4, eh * 1.5), 0, Math.PI, 0); o.fill(); o.restore();
+  o.save(); o.beginPath();
+  o.moveTo(cx - ew, cy); o.quadraticCurveTo(cx, cy - eh * 2, cx + ew, cy); o.quadraticCurveTo(cx, cy + eh * 1.6, cx - ew, cy); o.closePath(); o.clip();
+  o.fillStyle = '#d8d8d8'; o.fillRect(0, 0, w, h);
+  const ir = h * .26 * 1.05;
+  const ig = o.createRadialGradient(cx, cy, ir * .2, cx, cy, ir);
+  ig.addColorStop(0, '#8a8a8a'); ig.addColorStop(.7, '#5a5a5a'); ig.addColorStop(1, '#202020');
+  o.fillStyle = ig; o.beginPath(); o.arc(cx, cy, ir, 0, Math.PI * 2); o.fill();
+  o.strokeStyle = 'rgba(200,200,200,.35)'; o.lineWidth = 1.2;
+  for (let k = 0; k < 40; k++) { const a = k / 40 * Math.PI * 2; o.beginPath(); o.moveTo(cx + Math.cos(a) * ir * .35, cy + Math.sin(a) * ir * .35); o.lineTo(cx + Math.cos(a) * ir * .95, cy + Math.sin(a) * ir * .95); o.stroke(); }
+  o.fillStyle = '#080808'; o.beginPath(); o.arc(cx, cy, ir * .36, 0, Math.PI * 2); o.fill();
+  if (reflect) {
+    o.fillStyle = 'rgba(255,255,255,.85)';
+    o.fillRect(cx - ir * .55, cy - ir * .55, ir * 1.1, ir * .07);
+    o.fillRect(cx - ir * .55, cy - ir * .42, ir * .5, ir * .07);
+  }
+  o.fillStyle = '#fff'; o.beginPath(); o.arc(cx + ir * .3, cy - ir * .3, ir * .12, 0, Math.PI * 2); o.fill();
+  o.fillStyle = 'rgba(0,0,0,.35)'; o.beginPath(); o.ellipse(cx, cy - eh * 1.25, ew, Math.max(2, eh * .8), 0, 0, Math.PI * 2); o.fill();
+  o.restore();
+  o.strokeStyle = '#151515'; o.lineWidth = 3;
+  for (let k = 0; k <= 16; k++) {
+    const t = k / 16, x = cx - ew + t * ew * 2, y = cy - Math.sin(t * Math.PI) * eh * 1.0;
+    o.beginPath(); o.moveTo(x, y); o.quadraticCurveTo(x + (t - .5) * 18, y - 14, x + (t - .5) * 34, y - 26 - Math.sin(t * Math.PI) * 8); o.stroke();
+  }
+}
+function wire(o, w, h, done = .3) {
+  o.fillStyle = '#060606'; o.fillRect(0, 0, w, h);
+  o.strokeStyle = 'rgba(255,255,255,.35)'; o.lineWidth = 1;
+  const hz = h * .52;
+  for (let k = -14; k <= 14; k++) { o.beginPath(); o.moveTo(w / 2 + k * 14, hz); o.lineTo(w / 2 + k * 120, h); o.stroke(); }
+  for (let k = 0; k < 14; k++) { const y = hz + Math.pow(k / 14, 2) * (h - hz); o.beginPath(); o.moveTo(0, y); o.lineTo(w, y); o.stroke(); }
+  const cx = w * .52, cy = h * .4, rx = w * .2, ry = h * .26;
+  o.strokeStyle = 'rgba(255,255,255,.85)'; o.lineWidth = 1.4;
+  for (let k = 0; k < 14; k++) { o.beginPath(); o.ellipse(cx, cy, Math.max(.5, Math.abs(Math.cos(k / 14 * Math.PI)) * rx), ry, 0, 0, Math.PI * 2); o.stroke(); }
+  for (let k = 1; k < 8; k++) { const yy = cy - ry + k * ry * 2 / 8, rr = rx * Math.sqrt(1 - Math.pow((yy - cy) / ry, 2)); o.beginPath(); o.ellipse(cx, yy, rr, rr * .18, 0, 0, Math.PI * 2); o.stroke(); }
+  o.save(); o.beginPath(); o.rect(0, cy + ry - ry * 2 * done, w, h); o.clip();
+  const g = o.createRadialGradient(cx - rx * .3, cy - ry * .3, 0, cx, cy, rx * 1.1); g.addColorStop(0, '#f4f4f4'); g.addColorStop(1, '#3a3a3a');
+  o.fillStyle = g; o.beginPath(); o.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); o.fill(); o.restore();
+}
+function bloomish(o, w, h, v = .5) {
+  o.fillStyle = '#000'; o.fillRect(0, 0, w, h);
+  o.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2 + rnd() * .4, l = Math.min(w, h) * (.25 + rnd() * .25);
+    o.save(); o.translate(w / 2 + Math.cos(a) * l * .6, h / 2 + Math.sin(a) * l * .6); o.rotate(a); o.scale(1, .38); o.filter = 'blur(10px)';
+    const g = o.createRadialGradient(0, 0, 0, 0, 0, l); g.addColorStop(0, `rgba(255,255,255,${v})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    o.fillStyle = g; o.beginPath(); o.arc(0, 0, l, 0, Math.PI * 2); o.fill(); o.restore();
+  }
+  o.globalCompositeOperation = 'source-over';
+}
+function streaks(o, w, h, n = 40, vx = .5) {
+  o.fillStyle = '#050505'; o.fillRect(0, 0, w, h);
+  o.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const y = h * (.2 + rnd() * .6), len = w * (.3 + rnd() * .9), x = rnd() * w - len * vx, th = 1 + rnd() * 5;
+    o.save(); o.filter = `blur(${2 + rnd() * 6}px)`;
+    const g = o.createLinearGradient(x, 0, x + len, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.7, `rgba(255,255,255,${.3 + rnd() * .6})`); g.addColorStop(1, 'rgba(255,255,255,0)');
+    o.fillStyle = g; o.fillRect(x, y, len, th); o.restore();
+  }
+  o.globalCompositeOperation = 'source-over';
+}
+function screenUI(o, w, h, lines, pct) {
+  o.fillStyle = '#0a0a0a'; o.fillRect(0, 0, w, h);
+  o.font = `${Math.round(h * .11)}px VT323`; o.fillStyle = '#e8e8e8';
+  lines.forEach((l, i) => o.fillText(l, w * .07, h * (.2 + i * .14)));
+  if (pct != null) {
+    o.strokeStyle = '#e8e8e8'; o.lineWidth = 2; o.strokeRect(w * .07, h * .74, w * .86, h * .1);
+    o.fillRect(w * .07 + 4, h * .74 + 4, (w * .86 - 8) * pct, h * .1 - 8);
+  }
+}
+
+/* a cut-out print in the collage: content → tone (halftone or duotone) → scanlines → placed, rotated, with an edge */
+function panel(ctx, x, y, w, h, paint, { rot = 0, tone = DUO.phosphor, dots = 0, edge = 'white', alpha = 1, scan = true } = {}) {
+  const [c, o] = off(w, h); paint(o, w, h);
+  let img = c;
+  if (dots) img = halftone(o, w, h, dots, tone); else duotone(o, w, h, tone);
+  const ic = img.getContext('2d'); if (scan) scanlines(ic, w, h, .22, 3);
+  ctx.save(); ctx.globalAlpha = alpha; ctx.translate(x + w / 2, y + h / 2); ctx.rotate(rot * Math.PI / 180);
+  ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 12;
+  if (edge === 'white') { ctx.fillStyle = '#DDE8DF'; ctx.fillRect(-w / 2 - 10, -h / 2 - 10, w + 20, h + 20); }
+  if (edge === 'black') { ctx.fillStyle = '#050505'; ctx.fillRect(-w / 2 - 14, -h / 2 - 14, w + 28, h + 28); }
+  ctx.shadowColor = 'transparent';
+  ctx.drawImage(img, -w / 2, -h / 2);
+  ctx.restore();
+  return img;
+}
+/* torn: slice an image into horizontal bands and shift them (a glitch) */
+function torn(ctx, img, x, y, shifts) {
+  const bh = img.height / shifts.length;
+  shifts.forEach((s, i) => ctx.drawImage(img, 0, i * bh, img.width, bh, x + s, y + i * bh, img.width, bh));
+}
+
+/* ================= photographic scenes (colour, then graded) ================= */
+const lerp = (a, b, t) => a + (b - a) * t;
+/* a fluorescent corridor in one-point perspective. depth t: 0 = at camera, 1 = far wall */
+function corridor(o, w, h, opt = {}) {
+  const vx = w * (opt.vx ?? .56), vy = h * (opt.vy ?? .46), bw = w * .07, bh = h * .11;
+  const R = t => { const s = Math.pow(t, .55); return [lerp(0, vx - bw, s), lerp(0, vy - bh, s), lerp(w, vx + bw, s), lerp(h, vy + bh, s)]; };
+  const B = R(1);
+  const quad = (pts, fill) => { o.beginPath(); o.moveTo(...pts[0]); pts.slice(1).forEach(p => o.lineTo(...p)); o.closePath(); o.fillStyle = fill; o.fill(); };
+  const g = (x0, y0, x1, y1, a, b) => { const gr = o.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, a); gr.addColorStop(1, b); return gr; };
+  // surfaces
+  quad([[0, 0], [w, 0], [B[2], B[1]], [B[0], B[1]]], g(0, 0, 0, B[1], '#3e4a44', '#b4c4b8'));       // ceiling
+  quad([[0, h], [w, h], [B[2], B[3]], [B[0], B[3]]], g(0, h, 0, B[3], '#9aa596', '#dfe6d6'));       // floor
+  quad([[0, 0], [B[0], B[1]], [B[0], B[3]], [0, h]], g(0, 0, B[0], 0, '#8fa59b', '#dce8e0'));       // left wall
+  quad([[w, 0], [B[2], B[1]], [B[2], B[3]], [w, h]], g(w, 0, B[2], 0, '#4a5a52', '#c2d0c8'));       // right wall
+  o.fillStyle = opt.endLight ? '#ffffff' : '#f3f7ef'; o.fillRect(B[0], B[1], B[2] - B[0], B[3] - B[1]);
+  // tile grid
+  const grid = (col, lw) => {
+    o.strokeStyle = col; o.lineWidth = lw;
+    for (let i = 1; i < 26; i++) { const r = R(i / 26); o.beginPath(); o.moveTo(r[0], r[1] + (r[3] - r[1]) * .08); o.lineTo(r[0], r[3]); o.moveTo(r[0], r[3]); o.lineTo(r[2], r[3]); o.stroke(); }
+    for (let k = 1; k < 12; k++) { const f = k / 12; o.beginPath(); o.moveTo(0, h * f); o.lineTo(B[0], lerp(B[1], B[3], f)); o.stroke(); o.beginPath(); o.moveTo(w * f, h); o.lineTo(lerp(B[0], B[2], f), B[3]); o.stroke(); }
+  };
+  grid('rgba(60,80,70,.28)', 1.2);
+  // warm signs on the right wall
+  [[.18, .62], [.42, .5], [.66, .42]].forEach(([t, y]) => { const a = R(t), b = R(t + .06); o.fillStyle = 'rgba(214,92,40,.85)'; o.beginPath(); o.moveTo(a[2], lerp(a[1], a[3], y - .12)); o.lineTo(b[2], lerp(b[1], b[3], y - .1)); o.lineTo(b[2], lerp(b[1], b[3], y)); o.lineTo(a[2], lerp(a[1], a[3], y)); o.fill(); });
+  // fluorescent tubes on the ceiling
+  for (let i = 0; i < 9; i++) {
+    const t0 = i / 9, a = R(t0 + .02), b = R(t0 + .07), cxA = lerp(a[0], a[2], .52), cxB = lerp(b[0], b[2], .52);
+    const wa = (a[2] - a[0]) * .025, wb = (b[2] - b[0]) * .025;
+    o.save(); o.globalCompositeOperation = 'lighter'; o.filter = 'blur(8px)';
+    quad([[cxA - wa * 3, a[1] + 4], [cxA + wa * 3, a[1] + 4], [cxB + wb * 3, b[1] + 2], [cxB - wb * 3, b[1] + 2]], 'rgba(255,255,240,.55)');
+    o.filter = 'none'; quad([[cxA - wa, a[1] + 6], [cxA + wa, a[1] + 6], [cxB + wb, b[1] + 3], [cxB - wb, b[1] + 3]], '#ffffff');
+    o.restore();
+  }
+  // ghost figures: [depth, x across corridor 0..1, smear px, darkness]
+  (opt.figs || []).forEach(([t, xf, sm, dk]) => {
+    const r = R(t), fh = (r[3] - r[1]) * .62, fx = lerp(r[0], r[2], xf), fy = r[3];
+    const body = c => { c.fillStyle = `rgba(18,22,20,${dk})`;
+      c.beginPath(); c.ellipse(fx, fy - fh * .93, fh * .055, fh * .07, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.roundRect(fx - fh * .11, fy - fh * .84, fh * .22, fh * .46, fh * .06); c.fill();
+      c.fillRect(fx - fh * .08, fy - fh * .4, fh * .06, fh * .4); c.fillRect(fx + fh * .02, fy - fh * .4, fh * .06, fh * .4); };
+    const steps = sm ? 12 : 1;
+    for (let s = 0; s < steps; s++) { o.save(); o.globalAlpha = sm ? (1 - s / steps) * .3 : .9; o.filter = `blur(${sm ? 7 : 3.5}px)`; o.translate(sm * s / steps, 0); body(o); o.restore(); }
+  });
+  // not rendered yet: right of the split, the corridor is only wireframe
+  if (opt.wireFrom != null) {
+    o.save(); o.beginPath(); o.rect(w * opt.wireFrom, 0, w, h); o.clip();
+    o.fillStyle = '#031008'; o.fillRect(0, 0, w, h); grid('rgba(124,255,155,.75)', 1.4);
+    o.strokeStyle = 'rgba(124,255,155,.9)'; o.lineWidth = 2; o.strokeRect(B[0], B[1], B[2] - B[0], B[3] - B[1]);
+    [[0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y], i) => { o.beginPath(); o.moveTo(x, y); o.lineTo(B[i % 2 ? 2 : 0], B[i < 2 ? 1 : 3]); o.stroke(); });
+    o.restore();
+    o.fillStyle = 'rgba(124,255,155,.9)'; o.fillRect(w * opt.wireFrom - 1, 0, 3, h);
+  }
+}
+/* long-exposure city light: neon streaks over a striped floor */
+function neon(o, w, h, opt = {}) {
+  o.fillStyle = '#020a04'; o.fillRect(0, 0, w, h);
+  o.globalCompositeOperation = 'lighter';
+  const soft = (x, y, ww, hh, col, b) => { o.save(); o.filter = `blur(${b}px)`; o.fillStyle = col; o.fillRect(x, y, ww, hh); o.restore(); };
+  // big green glows of buildings
+  soft(w * .45, h * .02, w * .6, h * .14, 'rgba(90,160,40,.55)', 40);
+  soft(w * .5, h * .18, w * .55, h * .06, 'rgba(120,200,60,.4)', 20);
+  soft(-w * .1, h * .25, w * .3, h * .2, 'rgba(40,120,50,.4)', 30);
+  // floor stripes
+  for (let i = 0; i < 9; i++) { const y = h * (.56 + i * .052); soft(-50, y, w + 100, h * (.018 + i * .002), `rgba(${80 + i * 6},${170 - i * 4},40,${.55 - i * .03})`, 6 + i); }
+  // streaks
+  const cols = ['rgba(200,255,110,', 'rgba(130,245,232,', 'rgba(255,255,240,', 'rgba(255,90,60,', 'rgba(255,170,70,', 'rgba(110,230,120,'];
+  for (let i = 0; i < (opt.n || 60); i++) {
+    const y = h * (.06 + rnd() * .44), len = w * (.15 + rnd() * .7) * (opt.stretch || 1), x = rnd() * w - len * .3, th = 1 + rnd() * 6;
+    const col = cols[(rnd() * cols.length) | 0], a = .35 + rnd() * .6;
+    if (rnd() < .25) { for (let dx = 0; dx < len; dx += 9) soft(x + dx, y, 5, th + 1, col + a + ')', 1.5); }
+    else { soft(x, y, len, th, col + a + ')', 2 + rnd() * 4); soft(x, y - th, len, th * 3, col + a * .35 + ')', 10); }
+  }
+  // the hero tube top-left
+  soft(w * .1, h * .06, w * .28, h * .018, 'rgba(230,255,120,.95)', 3); soft(w * .08, h * .04, w * .32, h * .06, 'rgba(200,255,90,.5)', 22);
+  o.globalCompositeOperation = 'source-over';
+}
+/* film look: green-cyan cast, a bloom of the highlights, grain */
+function grade(o, w, h, { cast = [.8, 1.02, .86], lift = [4, 12, 9], bloomA = .4, grainAmt = 26, gamma = 1.55, soft = 2.5 } = {}) {
+  if (soft) { const [sc, so] = off(w, h); so.filter = `blur(${soft}px)`; so.drawImage(o.canvas, 0, 0); o.clearRect(0, 0, w, h); o.drawImage(sc, 0, 0); }
+  const G = new Float32Array(256); for (let i = 0; i < 256; i++) G[i] = 255 * Math.pow(i / 255, gamma);
+  const [bc, bo] = off(w, h); bo.filter = 'blur(26px)'; bo.drawImage(o.canvas, 0, 0);
+  o.save(); o.globalCompositeOperation = 'screen'; o.globalAlpha = bloomA; o.drawImage(bc, 0, 0); o.restore();
+  const img = o.getImageData(0, 0, w, h), d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const n = (Math.random() - .5) * grainAmt;
+    d[i] = G[d[i]] * cast[0] + lift[0] + n; d[i + 1] = G[d[i + 1]] * cast[1] + lift[1] + n; d[i + 2] = G[d[i + 2]] * cast[2] + lift[2] + n;
+  }
+  o.putImageData(img, 0, 0);
+}
+/* paint a full-frame scene onto the main canvas */
+function scene(ctx, paint, g = {}) { const [c, o] = off(W, H); paint(o, W, H); grade(o, W, H, g); ctx.drawImage(c, 0, 0); }
+
+/* ================= the eight moments ================= */
+const shots = [
+  {
+    title: 'Load', when: '0–8%  world_02 boots',
+    paint(ctx) {
+      // the far end of a dark corridor: one tube flickering on
+      scene(ctx, (o, w, h) => { corridor(o, w, h, {}); o.fillStyle = 'rgba(2,6,4,.86)'; o.fillRect(0, 0, w, h); }, { bloomA: .7, grainAmt: 30 });
+      vignette(ctx, .75); scanlines(ctx, W, H, .22);
+
+    },
+    type: `
+      <div class="t big" style="--w:150; left:5cqw; top:20cqw; font-size:12cqw">Some</div>
+      <div class="t big" style="--w:150; left:5cqw; top:31cqw; font-size:12cqw">where</div>
+      <div class="t sys" style="left:5.4cqw; top:4.5cqw"><span>&gt; load world_02</span><span>&gt; destination: not yet rendered</span><span class="cursor">&gt; you are here</span></div>
+      <div class="t sys" style="right:5cqw; bottom:5cqw; text-align:right">07:40:00</div>
+      <div class="t cap" style="left:5.4cqw; bottom:5cqw">There’s a place you’re going.<br>Nothing there has been drawn yet.</div>`,
+    see: 'Almost black. The far end of a tiled corridor, one fluorescent tube coming on.',
+    move: 'The terminal types itself out. The big words build up wide, letter by letter.',
+    sound: 'CRT hum and a fan spinning up. One key click per line.'
+  },
+  {
+    title: 'Rendering', when: '8–22%  everything is new',
+    paint(ctx) {
+      // half of the corridor is photographed, the other half is still being built
+      scene(ctx, (o, w, h) => corridor(o, w, h, { wireFrom: .62, figs: [[.3, .22, 90, .75]] }), { grainAmt: 24 });
+      panel(ctx, 1110, 560, 400, 220, (o, w, h) => screenUI(o, w, h, ['RENDER  corridor_014', 'new geometry', 'no cache found'], .62), { rot: 1.5, tone: DUO.phosphor, edge: 'black' });
+      vignette(ctx, .55); scanlines(ctx, W, H, .14);
+
+    },
+    type: `
+      <div class="t big" style="--w:150; left:5cqw; top:35cqw; font-size:6.6cqw">All of it</div>
+      <div class="t big" style="--w:150; left:5cqw; top:41.5cqw; font-size:6.6cqw; opacity:.55">is new</div>
+      <div class="t sys" style="right:5cqw; top:3.4cqw; text-align:right"><span>frame 0001 rendered</span><span>frame 0002 rendered</span><span>frame 0003 rendered</span></div>
+      <div class="t cap" style="left:5.4cqw; bottom:3.6cqw">You watch each thing being made.</div>`,
+    see: 'The corridor, but only partly real. The left is a photograph; past a bright seam, the rest is still green wireframe. One passer-by, blurred.',
+    move: 'The scroll pins and the seam crawls right, turning wireframe into photograph as you watch. The frame counter ticks one at a time.',
+    sound: 'Soft electronic clicks, one per frame rendered.'
+  },
+  {
+    title: 'How long', when: '22–34%  waiting',
+    paint(ctx) {
+      // one still figure far down the corridor
+      scene(ctx, (o, w, h) => corridor(o, w, h, { figs: [[.7, .44, 18, .9]] }), { bloomA: .45 });
+      ctx.fillStyle = 'rgba(2,10,8,.35)'; ctx.fillRect(0, 0, W, H);
+      vignette(ctx, .55); scanlines(ctx, W, H, .12);
+
+    },
+    type: `
+      <div class="t big" style="--w:140; left:5cqw; top:6cqw; font-size:5.6cqw; line-height:.98">
+        <span style="display:block">How</span><span style="display:block; padding-left:5cqw">long</span><span style="display:block; padding-left:2cqw">has it</span><span style="display:block; padding-left:8cqw">been?</span>
+      </div>
+      <div class="t sys" style="left:5.4cqw; bottom:9cqw"><span>07:41:12</span><span>07:41:13</span><span class="cursor">07:41:13</span></div>
+      <div class="t cap" style="left:5.4cqw; bottom:4cqw">You stop to wonder.<br>Wondering takes a while.</div>`,
+    see: 'A figure stands far down the corridor.',
+    move: 'Nearly still. The clock repeats the same second twice. The question steps down one word per long scroll.',
+    sound: 'Just the hum. A slow, steady tick.'
+  },
+  {
+    title: 'Buffering', when: '34–46%  still not there',
+    paint(ctx) {
+      // a stutter: the same figure, frozen in four places, never arriving
+      scene(ctx, (o, w, h) => corridor(o, w, h, { figs: [[.22, .3, 0, .3], [.34, .36, 0, .45], [.46, .41, 0, .62], [.58, .45, 0, .85]] }), { bloomA: .4 });
+      ctx.fillStyle = 'rgba(2,10,8,.25)'; ctx.fillRect(0, 0, W, H);
+      vignette(ctx, .6); scanlines(ctx, W, H, .16);
+
+    },
+    type: `
+      <div class="t big" style="--w:150; left:4cqw; bottom:3cqw; font-size:15cqw">Still</div>
+      <div class="t sys" style="right:5cqw; top:4cqw; text-align:right"><span>buffering</span><span>buffering</span><span class="cursor">buffering</span></div>
+      <div class="t cap" style="right:5cqw; top:12cqw; text-align:right">Still walking. Still not there.</div>`,
+    see: 'The same figure caught in four places along the corridor, each a step closer, like a video stuck between frames.',
+    move: 'Each scroll adds another frozen copy instead of moving the figure on. The word “buffering” repeats.',
+    sound: 'The tick catches and repeats, like a skipping disc.'
+  },
+  {
+    title: 'There', when: '46–54%  render complete',
+    paint(ctx) {
+      // the end of the corridor opens into pure fluorescent light
+      scene(ctx, (o, w, h) => { corridor(o, w, h, { endLight: true, vy: .5 }); o.save(); o.globalCompositeOperation = 'lighter';
+        const g = o.createRadialGradient(w * .56, h * .5, 0, w * .56, h * .5, w * .55); g.addColorStop(0, 'rgba(255,255,245,1)'); g.addColorStop(.35, 'rgba(230,255,235,.7)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        o.fillStyle = g; o.fillRect(0, 0, w, h); o.restore(); }, { bloomA: .8, grainAmt: 22 });
+      scanlines(ctx, W, H, .1);
+
+    },
+    type: `
+      <div class="t big" style="--w:100; left:0; right:0; top:16cqw; font-size:20cqw; text-align:center; color:#0E2A22; text-shadow:none">There</div>
+      <div class="t sys" style="left:5.4cqw; bottom:5cqw; color:#0E5A30; text-shadow:none"><span>render complete</span><span>100%</span></div>
+      <div class="t cap" style="right:5cqw; bottom:5cqw; text-align:right; color:#0E2A22; text-shadow:none">Fully drawn now.<br>Exactly as you imagined it.</div>`,
+    see: 'The corridor ends in pure fluorescent light that floods the whole frame.',
+    move: 'Everything holds. Scanlines drift slowly upward. The longest pause in the story.',
+    sound: 'The hum resolves into a clear tone.'
+  },
+  {
+    title: 'Saved', when: '54–60%  the turn',
+    paint(ctx) {
+      const [c, o] = off(W, H); seed = 5; bloomish(o, W, H, .55); duotone(o, W, H, DUO.invert, 16);
+      torn(ctx, c, 0, 0, [0, -40, 30, -12, 60, -70, 0, 20, -30, 45, 0, -20]);
+      topo(ctx, '#0C2B27', .5, 22, 1);
+      scanlines(ctx, W, H, .16); grain(ctx, 16);
+
+    },
+    type: `
+      <div class="t big" style="--w:85; left:5cqw; top:4cqw; font-size:16cqw; color:#0B231F; text-shadow:none">Now</div>
+      <div class="t big" style="--w:85; right:5cqw; top:21cqw; font-size:16cqw; color:#0B231F; text-shadow:none">back</div>
+      <div class="t sys amber" style="left:5.4cqw; bottom:5cqw; background:#0B231F; padding:.6cqw 1cqw"><span>writing route to memory</span><span>cache saved</span></div>`,
+    see: 'The finished world flips to a negative: pale mint with dark contour lines, sliced into horizontal bands that slide out of line.',
+    move: 'One sharp glitch as the scroll passes the halfway point. The bands snap back into place, and from here on the machine’s text turns amber.',
+    sound: 'A burst of data noise, then a click like a disc tray closing.'
+  },
+  {
+    title: 'The way back', when: '60–88%  playing from cache',
+    paint(ctx) {
+      // long exposure: everything from the way there, smeared into light
+      seed = 21;
+      scene(ctx, (o, w, h) => neon(o, w, h, { n: 90, stretch: 1.3 }), { cast: [.9, 1.02, .85], lift: [2, 8, 4], bloomA: .55, grainAmt: 28 });
+      scanlines(ctx, W, H, .16);
+
+    },
+    type: `
+      <div class="t big smear" style="--w:50; left:4cqw; top:22cqw; font-size:30cqw">The way back</div>
+      <div class="t sys amber" style="right:5cqw; top:4cqw; text-align:right"><span>cache hit</span><span>cache hit</span><span>cache hit</span><span>skipped 1,198 frames</span></div>
+      <div class="t cap" style="left:5.4cqw; top:4cqw">You’ve seen all of this.<br>It plays itself.</div>`,
+    see: 'A long exposure: neon trails in green, cyan, red and amber over a striped floor.',
+    move: 'Same scroll distance as the way there, but no pins and no pauses. Prints arrive in overlapping groups and the frame counter jumps by hundreds.',
+    sound: 'Fast whirring, like a tape fast-forwarding.'
+  },
+  {
+    title: 'Already', when: '88–100%  then reload',
+    paint(ctx) {
+      ctx.fillStyle = '#030605'; ctx.fillRect(0, 0, W, H);
+      topo(ctx, '#2E6E68', .18, 26, .8);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      [[430, 'rgba(124,255,155,1)'], [520, 'rgba(255,181,71,1)']].forEach(([y, col]) => {
+        ctx.filter = 'blur(12px)'; ctx.fillStyle = col; ctx.fillRect(470, y - 6, 700, 12);
+        ctx.filter = 'blur(.8px)'; ctx.fillRect(480, y - 1.5, 680, 3);
+      });
+      ctx.restore();
+      vignette(ctx, .8); scanlines(ctx, W, H, .25); grain(ctx, 18);
+    },
+    type: `
+      <div class="t big gone" style="--w:50; left:5cqw; top:3cqw; font-size:20cqw">Already</div>
+      <div class="t sys" style="left:28cqw; top:25.2cqw; text-align:right; transform:translateX(-100%)">there  42:00  rendered</div>
+      <div class="t sys amber" style="left:28cqw; top:30.8cqw; text-align:right; transform:translateX(-100%)">back  42:00  cached</div>
+      <div class="t sys cursor" style="left:5.4cqw; bottom:5cqw">&gt; reload world_02 </div>
+      <div class="t cap" style="right:5cqw; bottom:5cqw; text-align:right">You’re back.<br>That was quick.</div>`,
+    see: 'Dark CRT. Two lines of light, green for the way there and amber for the way back. Both read 42:00. They are exactly the same length.',
+    move: 'Both lines draw at the same speed. Hold. Then the terminal types “reload world_02”, the screen blinks off, and the story starts again.',
+    sound: 'Everything powers down to the CRT hum. Then a key click.'
+  }
+];
+
+document.fonts.ready.then(() => {
+  const reel = document.getElementById('reel');
+  shots.forEach((s, i) => {
+    if (i === 1) reel.insertAdjacentHTML('beforeend', `<p class="leg new">The way there: rendered from nothing</p>`);
+    if (i === 5) reel.insertAdjacentHTML('beforeend', `<p class="leg cached">The way back: played from memory</p>`);
+    reel.insertAdjacentHTML('beforeend', `
+      <section class="shot">
+        <div class="screen"><img src="frames/${i + 1}.jpg" alt="" width="${W}" height="${H}">${s.type}</div>
+        <div class="notes">
+          <div><h2>${s.title}</h2><p class="when">${s.when}</p></div>
+          <div><h3>What you see</h3><p>${s.see}</p></div>
+          <div><h3>What moves</h3><p>${s.move}</p></div>
+          <div><h3>Sound</h3><p>${s.sound}</p></div>
+        </div>
+      </section>`);
+    // frames are pre-rendered to frames/N.jpg from each shot's paint(); the painting code stays above for reference
+  });
+});
+</script>
+</body>
+</html>
